@@ -1,0 +1,30 @@
+<section class="band">
+  <h1 id="headline"></h1>
+  <nav id="tabs" class="tabs" aria-label="Companies"></nav>
+  <h2 id="name"></h2>
+  <p class="sub" id="price"></p>
+  <h3>What 100 invested at the start became, dividends included</h3>
+  <div class="read" id="growth-read"></div>
+  <svg id="growth" tabindex="0" role="img" aria-label="Growth of 100 for the company and the S&amp;P 500. Use the left and right arrow keys to move through dates."></svg>
+  <h3>How far below its highest point so far</h3>
+  <div class="read" id="fall-read"></div>
+  <svg id="fall" tabindex="0" role="img" aria-label="Fall from the highest point for the company and the S&amp;P 500. Use the left and right arrow keys to move through dates."></svg>
+</section>
+<section class="band panel">
+  <h2 id="summary"></h2>
+  <dl id="figures"></dl>
+</section>
+<section class="band">
+  <h2>All companies side by side</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Company</th><th scope="col">1 year</th><th scope="col">3 years</th><th scope="col">Per year</th><th scope="col">Worst fall</th><th scope="col">Volatility</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+<section class="band panel">
+  <h2>How to read this</h2>
+  <p>Returns are in each stock's own currency, with dividends included. See <a href="method.html">how we work</a> for what each number means and what it can't tell you.</p>
+  <p class="sub">Page built on <span id="built"></span>.</p>
+</section>
+<script type="application/json" id="data">{{data}}</script>
+<script src="report.js"></script>

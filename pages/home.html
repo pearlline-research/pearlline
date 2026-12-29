@@ -1,0 +1,28 @@
+<section class="hero">
+  <div class="band">
+    <h1>Stock research you can check</h1>
+    <p>{{firm}} measures what a stock returned and how much risk it took to get there. Every number comes with an explanation of how it was worked out.</p>
+    <a class="button" href="research.html">Read the research</a>
+  </div>
+  <svg viewBox="0 0 1000 340" role="img" aria-label="Line showing the S&amp;P 500 over five years, ending in a pearl">
+    <defs><radialGradient id="pearl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f3dcd8"/><stop offset="1" stop-color="#b99aa6"/></radialGradient></defs>
+    {{hero}}
+  </svg>
+  <p class="band caption">The line is real: 100 put into the S&amp;P 500 five years ago had become {{market_now}} by {{updated}}, dividends included.</p>
+</section>
+<section class="band">
+  <h2>What 100 became in five years</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Company</th><th scope="col">Stock</th><th scope="col">S&amp;P 500</th><th scope="col">Worst fall</th></tr></thead>
+    <tbody>
+{{rows}}
+    </tbody>
+  </table></div>
+  <p class="sub">Dividends included, in each stock's own currency. Updated {{updated}}.</p>
+</section>
+<section class="band panel">
+  <h2>Articles</h2>
+  <ul class="list">
+{{articles}}
+  </ul>
+</section>
