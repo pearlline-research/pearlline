@@ -100,7 +100,7 @@ def company_rows(reports):
     rows = []
     for r in reports:
         rows.append(
-            f'<tr><th scope="row"><a href="research.html#{slug(r["ticker"])}">{escape(r["name"])}</a></th>'
+            f'<tr><th scope="row"><a href="{r["page"] or "research.html#" + slug(r["ticker"])}">{escape(r["name"])}</a></th>'
             f'<td>{r["stock_line"][-1]:.0f}</td><td>{r["market_line"][-1]:.0f}</td>'
             f'<td>\u2212{abs(r["stock"]["worst"]):.0%}</td></tr>')
     return "\n".join(rows)
@@ -137,7 +137,7 @@ def article_list(articles):
 
 # ---------- Whole pages ----------
 
-def write_page(filename, title, description, content):
+def write_page(filename, title, description, content, root=None):
     """Put the content inside base.html, which holds the menu and the footer."""
     page = (HERE / "pages" / "base.html").read_text(encoding="utf-8")
     values = {
@@ -145,7 +145,7 @@ def write_page(filename, title, description, content):
         "title": escape(title),
         "description": escape(description),
         "firm": FIRM,
-        "root": "../" if "/" in filename else "",
+        "root": root if root is not None else "../" if "/" in filename else "",
         "year": str(date.today().year),
     }
     for key, value in values.items():
@@ -201,6 +201,11 @@ def main():
                load_page("method.html"))
     write_page("about.html", f"About | {FIRM}",
                "What Pearlline is, and what it is not.", load_page("about.html"))
+    write_page("articles.html", f"Articles | {FIRM}", "The ideas behind our research, in plain English.",
+               load_page("articles.html", articles=article_list(articles)))
+    # GitHub shows this page for any wrong address, so its links need the full path
+    write_page("404.html", f"Page not found | {FIRM}", "This page doesn't exist.",
+               load_page("404.html"), root="/pearlline/")
     for a in articles:
         write_page(a["url"], f'{a["title"]} | {FIRM}', a["title"],
                    f'<article class="band text"><p class="sub">{long_date(a["date"])}</p>'

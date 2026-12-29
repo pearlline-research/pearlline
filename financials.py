@@ -66,6 +66,18 @@ def last_12_months(periods, year_end):
     return total + value - before[0], end
 
 
+def debt_on(facts, day):
+    """Long-term debt on one day: the part due within a year plus the rest."""
+    total = 0
+    for name in ("LongTermDebtCurrent", "LongTermDebtNoncurrent"):
+        found = [(v["filed"], v["val"]) for v in facts[name]["units"]["USD"]
+                 if near(date.fromisoformat(v["end"]), day)]
+        if not found:
+            raise ValueError(f"no debt figure for {day}")
+        total += max(found)[1]  # the newest filing
+    return total
+
+
 def adjust_for_splits(rows):
     """Old filings show profit per share from before a share split. Put it on today's basis."""
     for older, newer in zip(rows[-2::-1], rows[:0:-1]):  # newest pair first
@@ -91,7 +103,10 @@ def read_company(facts):
         latest_ends.add(end)
     if len(latest_ends) != 1:
         raise ValueError("the latest figures cover different dates")
-    latest["end"] = latest_ends.pop().isoformat()
+    end = latest_ends.pop()
+    latest["end"] = end.isoformat()
+    latest["debt"] = debt_on(facts, end)
+    latest["debt_before"] = debt_on(facts, end - timedelta(days=364))
 
     for row in rows + [latest]:
         row["free_cash"] = row["cash_in"] - row["spending"]

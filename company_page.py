@@ -31,6 +31,7 @@ def measures(money, price):
         "growth": (years[-1]["revenue"] / years[0]["revenue"]) ** (1 / (len(years) - 1)) - 1,
         "margin": latest["operating"] / latest["revenue"],
         "cash_margin": latest["free_cash"] / latest["revenue"],
+        "debt_years": latest["debt"] / latest["cash_in"],
         "pe": price / latest["eps"] if latest["eps"] > 0 else None,
         # Tax and interest normally make net profit smaller than operating profit
         "unusual_profit": latest["profit"] > latest["operating"],
@@ -88,6 +89,9 @@ def warnings(latest, m):
     if latest["free_cash"] < 0:
         texts.append("<strong>Free cash flow is negative.</strong> The company spent more on buildings and equipment "
                      "than the cash its business made.")
+    if latest["debt"] > 1.5 * latest["debt_before"] and m["debt_years"] > 0.5:
+        texts.append(f'<strong>Debt is rising quickly.</strong> Long-term debt went from {billions(latest["debt_before"])} '
+                     f'to {billions(latest["debt"])} in one year.')
     return "".join(f'<p class="note">{t}</p>' for t in texts)
 
 
@@ -99,6 +103,8 @@ def company_content(report, money, notes):
         ("Sales", billions(latest["revenue"]), "last 12 months"),
         ("Operating margin", percent(m["margin"]), "profit from each sale, before interest and tax"),
         ("Free cash flow", billions(latest["free_cash"]), "cash left after spending on equipment and buildings"),
+        ("Long-term debt", billions(latest["debt"]),
+         f'{billions(latest["debt_before"])} a year earlier. Equal to {m["debt_years"]:.1f} years of cash from the business'),
         ("Price to earnings", f'{m["pe"]:.0f}' if m["pe"] else "n/a", "years of current profit to equal the price"),
     ]
     boxes = "".join(f'<div><dt>{a}</dt><dd class="big">{b}</dd><dd class="small">{c}</dd></div>'
@@ -140,5 +146,5 @@ def comparison_rows(reports, financials):
                 pe += "*"
             rows.append(f'<tr><th scope="row"><a href="{r["page"]}">{escape(r["name"])}</a></th>'
                         f'<td>{percent(m["growth"])}</td><td>{percent(m["margin"])}</td>'
-                        f'<td>{percent(m["cash_margin"])}</td><td>{pe}</td></tr>')
+                        f'<td>{percent(m["cash_margin"])}</td><td>{m["debt_years"]:.1f} years</td><td>{pe}</td></tr>')
     return "\n".join(rows)

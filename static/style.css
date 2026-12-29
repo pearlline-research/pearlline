@@ -26,7 +26,7 @@ a:focus-visible, button:focus-visible, svg:focus-visible { outline: 3px solid va
 /* Menu */
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; padding: 8px max(16px, 5vw, calc(50vw - 560px)); background: var(--sea); color: #fff; }
 .logo { font: 24px "Young Serif", Georgia, serif; text-decoration: none; }
-.bar nav { display: flex; gap: 22px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .bar a { display: flex; align-items: center; min-height: 44px; }
 
 /* Home */
