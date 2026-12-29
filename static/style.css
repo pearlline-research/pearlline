@@ -74,3 +74,14 @@ thead th { color: var(--soft); font-size: 15px; border-color: var(--ink); }
 
 footer { background: var(--sea); color: #cfe0e3; font-size: 15px; }
 footer p { max-width: 80ch; margin: 0 0 12px; }
+
+/* Company pages */
+.lead { font-size: 22px; line-height: 1.4; max-width: 44ch; margin: 16px 0 0; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; margin-top: 20px; }
+figure { margin: 0; }
+figcaption { font-weight: 600; }
+.bars rect { fill: var(--stock); }
+.bars line { stroke: var(--soft); }
+.bars text { text-anchor: middle; }
+.bars .value { fill: var(--ink); font-weight: 600; }
+.note { max-width: 72ch; margin: 20px 0 0; padding: 14px 16px; background: var(--panel); }

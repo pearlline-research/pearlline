@@ -3,6 +3,7 @@
   <nav id="tabs" class="tabs" aria-label="Companies"></nav>
   <h2 id="name"></h2>
   <p class="sub" id="price"></p>
+  <p id="more"></p>
   <h3>What 100 invested at the start became, dividends included</h3>
   <div class="read" id="growth-read"></div>
   <svg id="growth" tabindex="0" role="img" aria-label="Growth of 100 for the company and the S&amp;P 500. Use the left and right arrow keys to move through dates."></svg>
@@ -15,7 +16,18 @@
   <dl id="figures"></dl>
 </section>
 <section class="band">
-  <h2>All companies side by side</h2>
+  <h2>Compare the businesses</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Company</th><th scope="col">Sales growth</th><th scope="col">Operating margin</th><th scope="col">Cash margin</th><th scope="col">Price to earnings</th></tr></thead>
+    <tbody>
+{{comparison}}
+    </tbody>
+  </table></div>
+  <p class="sub">Sales growth is the average per year over the last four years. The other figures use the last 12 months. US companies only, from their SEC filings.</p>
+  <p class="sub">* Profit includes unusually large gains from outside the main business, so the stock looks cheaper than it is.</p>
+</section>
+<section class="band">
+  <h2>Compare the share prices</h2>
   <div class="scroll"><table>
     <thead><tr><th scope="col">Company</th><th scope="col">1 year</th><th scope="col">3 years</th><th scope="col">Per year</th><th scope="col">Worst fall</th><th scope="col">Volatility</th></tr></thead>
     <tbody id="rows"></tbody>

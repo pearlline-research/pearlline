@@ -14,10 +14,13 @@ from pathlib import Path
 import pandas as pd
 from markdown_it import MarkdownIt
 
+from company_page import company_content, comparison_rows
+from financials import get_financials
 from prices import get_prices, return_since, volatility, worst_fall, yearly_return
 
 FIRM = "Pearlline"
-WATCHLIST = ["AAPL", "MSFT", "NVDA", "2222.SR"]  # add or remove companies here
+WATCHLIST = ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "2222.SR"]
+# A new US company also needs its number in financials.py and a file in the notes folder
 MARKET = "SPY"         # a fund that follows the S&P 500
 MAX_AGE_DAYS = 7       # prices older than this mean something is wrong
 
@@ -108,6 +111,10 @@ def slug(ticker):
     return "".join(c if c.isalnum() else "-" for c in ticker.lower())
 
 
+def to_html(text):
+    return MarkdownIt("commonmark", {"html": False}).render(text)
+
+
 def load_articles():
     """Articles are files like 2026-12-29-my-title.md. The first line is '# Title'."""
     articles = []
@@ -117,7 +124,7 @@ def load_articles():
             "title": title.lstrip("# ").strip(),
             "date": datetime.strptime(path.name[:10], "%Y-%m-%d"),
             "url": f"articles/{path.stem[11:]}.html",
-            "body": MarkdownIt("commonmark", {"html": False}).render(body),
+            "body": to_html(body),
         })
     return articles
 
@@ -162,6 +169,10 @@ def main():
         sys.exit("Could not get S&P 500 prices, so nothing was built")
     check_fresh(MARKET, market)
     reports = [build_report(ticker, market) for ticker in WATCHLIST]
+    financials = get_financials()
+    for r in reports:
+        has_page = r["ticker"] in financials
+        r["page"] = f'companies/{slug(r["ticker"])}.html' if has_page else None
     articles = load_articles()
 
     data = json.dumps({"built": datetime.now(timezone.utc).date().isoformat(), "reports": reports})
@@ -177,7 +188,14 @@ def main():
                          articles=article_list(articles)))
     write_page("research.html", f"Research | {FIRM}",
                "Reports on returns and risk, each compared with the S&P 500.",
-               load_page("research.html", data=data))
+               load_page("research.html", data=data,
+                         comparison=comparison_rows(reports, financials)))
+    for r in reports:
+        if r["page"]:
+            notes = (HERE / "notes" / f'{slug(r["ticker"])}.md').read_text(encoding="utf-8")
+            write_page(r["page"], f'{r["name"]} | {FIRM}',
+                       f'{r["name"]}: five years of sales, profit and cash, and what could go wrong.',
+                       company_content(r, financials[r["ticker"]], to_html(notes)))
     write_page("method.html", f"How we work | {FIRM}",
                "How every number is calculated, and what it can't tell you.",
                load_page("method.html"))

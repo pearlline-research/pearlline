@@ -118,6 +118,9 @@ function show(r) {
   picked = null;
   $('name').textContent = r.name;
   $('price').textContent = `${r.price.toLocaleString('en-GB', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${r.currency} on ${longDate(dayOf(r, r.days.length - 1))}`;
+  $('more').replaceChildren();
+  if (r.page) add($('more'), 'a', 'Read the full company report').href = r.page;
+  else $('more').textContent = 'Price report only. We add business figures when we can take them from official filings.';
   const s = r.stock_line.at(-1), m = r.market_line.at(-1);
   const growth = s > m ? 'grew more than' : 'grew less than';
   const risk = r.stock.volatility > r.market.volatility ? 'jumped around more' : 'jumped around less';
